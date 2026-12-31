@@ -19,7 +19,8 @@ RATE_SPEC.loader.exec_module(rate_model)
 def test_maxwell_energy_pdf_normalizes():
     energy = np.logspace(-5, 2, 20000)
     pdf = rate_model.maxwell_energy_pdf(energy, 1e7)
-    assert np.trapz(pdf, energy) == pytest.approx(1.0, rel=2e-3)
+    integral = np.sum(0.5 * (pdf[1:] + pdf[:-1]) * np.diff(energy))
+    assert integral == pytest.approx(1.0, rel=2e-3)
 
 def test_maxwell_pdf_peaks_near_kT_over_two():
     temperature = 1e7
