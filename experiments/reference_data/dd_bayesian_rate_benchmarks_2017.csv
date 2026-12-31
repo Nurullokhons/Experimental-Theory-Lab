@@ -1,0 +1,6 @@
+temperature_GK,dd_n_he3_rate_cm3_mol_s,dd_n_he3_rate_factor_uncertainty,dd_p_t_rate_cm3_mol_s,dd_p_t_rate_factor_uncertainty,source_table
+0.001,1.322e-08,1.011,1.364e-08,1.011,Table 3
+0.010,2.427e+01,1.011,2.471e+01,1.011,Table 3
+0.100,2.516e+05,1.011,2.418e+05,1.011,Table 3
+1.000,1.440e+07,1.011,1.233e+07,1.011,Table 3
+2.000,2.938e+07,1.011,2.477e+07,1.011,Table 3
