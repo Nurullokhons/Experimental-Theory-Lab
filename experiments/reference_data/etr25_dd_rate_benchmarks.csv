@@ -1,0 +1,11 @@
+temperature_GK,channel,low_cm3_mol_s,median_cm3_mol_s,high_cm3_mol_s,factor_uncertainty,source_table
+0.001,D(d,n)3He,1.308e-08,1.323e-08,1.336e-08,1.011,ETR25 Table 7
+0.010,D(d,n)3He,2.402e+01,2.429e+01,2.454e+01,1.011,ETR25 Table 7
+0.100,D(d,n)3He,2.490e+05,2.518e+05,2.544e+05,1.011,ETR25 Table 7
+1.000,D(d,n)3He,1.425e+07,1.441e+07,1.456e+07,1.011,ETR25 Table 7
+2.000,D(d,n)3He,2.907e+07,2.940e+07,2.971e+07,1.011,ETR25 Table 7
+0.001,D(d,p)3H,1.344e-08,1.361e-08,1.381e-08,1.013,ETR25 Table 8
+0.010,D(d,p)3H,2.436e+01,2.467e+01,2.502e+01,1.013,ETR25 Table 8
+0.100,D(d,p)3H,2.490e+05,2.518e+05,2.544e+05,1.013,ETR25 Table 8
+1.000,D(d,p)3H,1.425e+07,1.441e+07,1.456e+07,1.013,ETR25 Table 8
+2.000,D(d,p)3H,2.907e+07,2.940e+07,2.971e+07,1.013,ETR25 Table 8
