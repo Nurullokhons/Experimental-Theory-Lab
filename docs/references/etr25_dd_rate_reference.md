@@ -35,3 +35,27 @@ The current code's Krauss polynomial remains a legacy approximation. The next im
 ## Scientific scope
 
 These are conventional laboratory thermonuclear rates for bare-nucleus reactions. They are not a condensed-matter calculation and do not validate LENR.
+
+
+## Additional modern ab initio reference (2023)
+
+**Publication:** M. Viviani, L. Girlanda, A. Kievsky, D. Logoteta, and L. E. Marcucci, *Theoretical Study of the d(d,p)3H and d(d,n)3He Processes at Low Energies*, Physical Review Letters **130**, 122501 (2023).  
+**DOI:** https://doi.org/10.1103/PhysRevLett.130.122501  
+**Open preprint:** https://arxiv.org/abs/2207.01433
+
+The authors solve the four-body scattering problem using the hyperspherical-harmonics method with modern two- and three-nucleon interactions derived from chiral effective field theory. They report astrophysical S factors, the quintet suppression factor, and spin observables. Their preliminary theoretical uncertainty estimate is based on varying the interaction cutoff (500 and 600 MeV).
+
+Reported zero-energy S-factor estimates:
+- d(d,p)3H: S(0) = 50.8 ± 1.9 keV b.
+- d(d,n)3He: S(0) = 51.0 ± 1.4 keV b.
+
+**How to use this reference:** treat it as an independent modern theoretical cross-check of the low-energy D-D S-factor and of the assumptions behind the legacy polynomial model. Do not treat the quoted S(0) values as a complete tabulation of S(E), nor interpret the quoted cutoff variation as a full Bayesian posterior. The published figure and energy-dependent calculation must be inspected before implementing an energy-dependent replacement.
+
+## Reference hierarchy for this project
+
+1. ETR25 Tables 7 and 8: evaluated thermonuclear-rate benchmarks and rate uncertainties.
+2. Gómez Iñesta et al. (2017): Bayesian experimental normalization and rate methodology used as the basis for the D-D rates in ETR25.
+3. Viviani et al. (2023): independent modern ab initio theoretical calculation and a useful low-energy S(0) cross-check.
+4. Arai et al. (2011): earlier ab initio S(E) input used by the 2017 Bayesian evaluation; retain as a source to audit, not as the only current theoretical reference.
+
+These sources answer different questions and must not be merged into one synthetic curve without a documented statistical and physical procedure.
