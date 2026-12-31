@@ -61,7 +61,8 @@ def maxwellian_reactivity(temperature_K, channel, energy_grid_keV=None):
     pdf = maxwell_energy_pdf(energy, temperature)
     sigma = dd_cross_section_m2(energy, channel)
     speed = np.sqrt(2.0 * energy * KEV_TO_J / REDUCED_MASS_KG)
-    return float(np.trapz(sigma * speed * pdf, energy))
+    integrand = sigma * speed * pdf
+    return float(np.sum(0.5 * (integrand[1:] + integrand[:-1]) * np.diff(energy)))
 
 def total_dd_reactivity(temperature_K, energy_grid_keV=None):
     """Both D-D branch reactivities and their sum, in m^3/s."""
