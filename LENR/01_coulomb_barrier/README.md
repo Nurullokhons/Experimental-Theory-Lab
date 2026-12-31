@@ -1,48 +1,63 @@
-# D-D Coulomb-barrier baseline
+# D-D Coulomb barrier and Maxwellian reaction-rate baseline
 
-**Model ID:** ETL-LENR-001  
-**Evidence status:** CORE PHYSICS / simplified baseline
+**Model IDs:** ETL-LENR-001 and ETL-LENR-002  
+**Track:** CORE PHYSICS / conventional bare-nucleus plasma baseline
 
-## What it calculates
+## What is included
 
-For a pair of bare deuterons, the program calculates the Gamow barrier-penetration factor:
+1. Gamow barrier-penetration factor for two bare deuterons.
+2. Maxwell distribution of relative kinetic energies.
+3. D-D cross sections from astrophysical S-factor fits.
+4. Maxwellian-averaged reactivity, <sigma*v>, for both branches:
+   - D(d,p)T
+   - D(d,n)He3
 
-`P(E) = exp(-2*pi*eta)`
+The relative-energy Maxwell PDF is
 
-using the approximation:
+    f(E) = 2/sqrt(pi) * sqrt(E)/(kT)^(3/2) * exp(-E/kT)
 
-`2*pi*eta = 31.29 * Z1 * Z2 * sqrt(mu_u / E_keV)`
+The cross section is
 
-The implementation stores `log10(P)` to avoid floating-point underflow.
+    sigma(E) = S(E)/E * exp(-2*pi*eta)
+
+The reactivity is
+
+    <sigma*v> = integral sigma(E) * sqrt(2E/mu) * f(E) dE
+
+E is the center-of-mass relative energy. The result is in m^3/s.
+
+## S-factor parameterization
+
+The initial polynomial fits are reproduced from Krauss et al. D-D measurements in Honda, *Study of the low-energy d+d reaction in liquid metals*, section 2.3 / Table 2.1:
+
+- D(d,p)T: S(E) = 52.9 + 0.019 E + 1.92e-3 E^2 keV*b
+- D(d,n)He3: S(E) = 49.7 + 0.170 E + 2.12e-3 E^2 keV*b
+
+These are empirical fits over the measured low-energy range (approximately 3 to 162.5 keV), not precision extrapolations to arbitrary energies. Fit uncertainties are not propagated yet.
+
+Reference: https://tohoku.repo.nii.ac.jp/record/123668/files/170419-Honda-3074-1.pdf
 
 ## Run
 
-From the repository root:
+    python -m pip install -r requirements.txt
+    python LENR/01_coulomb_barrier/simulation.py
+    python LENR/01_coulomb_barrier/rate_analysis.py
 
-```bash
-python -m pip install -r requirements.txt
-python LENR/01_coulomb_barrier/simulation.py
-```
+The analysis script prints selected rates and writes:
+- results/graphs/dd_maxwellian_distributions.png
+- results/graphs/dd_maxwellian_reactivity.png
 
-The plot is written to `results/graphs/dd_gamow_baseline.png`.
+## Scientific limitations
 
-## Limitations
-
-This is only a barrier-penetration factor at a selected relative energy. It is not a complete D-D fusion probability or reaction rate. It omits:
-
-- nuclear S-factor / measured cross-section;
-- thermal averaging over the relative-energy distribution;
-- electron screening and condensed-matter effects;
-- target density and reaction kinetics;
-- reaction products and energy deposition.
-
-The point `E = k_B T` is shown only as a characteristic reference energy. It must not be confused with a Maxwellian-averaged reaction rate.
+- Bare nuclei only: no electron screening.
+- Maxwell-Boltzmann equilibrium distribution: assumes a classical thermal plasma.
+- No lattice, hydride, surface, defect, or condensed-matter model.
+- No non-thermal energetic tails or non-equilibrium distributions.
+- S-factor fits are empirical and limited to the measured energy range.
+- Fit uncertainties and systematic errors are not propagated.
+- Reactivity is a rate coefficient per particle pair, not an absolute reaction rate. Number density and kinetic equations are required for that.
+- This is a conventional thermonuclear baseline, not evidence for LENR.
 
 ## Validation
 
-Unit tests are in `tests/test_coulomb_barrier.py`. Install pytest and run:
-
-```bash
-python -m pip install pytest
-python -m pytest
-```
+Run python -m pytest from the repository root.
