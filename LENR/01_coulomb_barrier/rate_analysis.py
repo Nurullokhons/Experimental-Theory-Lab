@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from rate_model import plot_dd_reactivity, plot_maxwellian_distributions, total_dd_reactivity
 
-temperatures = np.logspace(5, 9, 60)
+temperatures = np.logspace(5, Math.log10(3e8), 60)
 selected = [300.0, 1e6, 1e7, 1e8]
 
 print("ETL-LENR-002 | Maxwellian-averaged D-D reactivity")
