@@ -59,3 +59,21 @@ Reported zero-energy S-factor estimates:
 4. Arai et al. (2011): earlier ab initio S(E) input used by the 2017 Bayesian evaluation; retain as a source to audit, not as the only current theoretical reference.
 
 These sources answer different questions and must not be merged into one synthetic curve without a documented statistical and physical procedure.
+
+
+## Figure-level audit of Viviani et al. (2023)
+
+The open arXiv HTML version (arXiv:2207.01433v1, submitted 2022-07-04; linked to the 2023 PRL publication) exposes Figure 1 as a separate image:
+https://arxiv.org/html/2207.01433v1/sfactor2_band.png
+
+Figure 1 contains two panels:
+- left: d(d,n)3He;
+- right: d(d,p)3H.
+
+The horizontal axis is the center-of-mass energy E_cm in MeV (logarithmic scale); the vertical axis is S-factor in keV b (logarithmic scale). The cyan band/curve is the authors' calculation with N3LO500/N2LO500 and N3LO600/N2LO600 chiral interactions; its width represents the spread between cutoff choices, not a posterior credible interval. Experimental points from multiple datasets are overlaid.
+
+The paper states that the total cross section includes partial waves through L=4. Below deuteron laboratory energy T_d = 100 keV, L=0 transition amplitudes dominate, but a contribution from an L=1 amplitude is already sizable and becomes dominant above T_d = 100 keV. The paper defines E_cm = T_d/2 for a deuteron beam on a stationary deuteron target. Therefore, the 100 keV laboratory-energy statement corresponds to E_cm = 50 keV; do not confuse the two energy conventions.
+
+The plotted curve is a useful independent theoretical reference, but the HTML article does not expose a numerical table of the curve values. Any digitization must therefore be stored as digitized/approximate data with an explicit digitization uncertainty and must not be represented as author-supplied tabular data. The figure's logarithmic axes must be calibrated before extraction.
+
+**Audit conclusion:** Figure 1 is sufficient to establish the plotted energy range, channel ordering/trend, and comparison with experimental data. It is not sufficient by itself to claim high-precision numerical S(E) values. Before implementing a curve, prefer author-supplied numerical data or source code if found; otherwise perform documented digitization and retain its uncertainty separately from the theoretical band.
