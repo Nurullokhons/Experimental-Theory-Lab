@@ -77,3 +77,26 @@ The paper states that the total cross section includes partial waves through L=4
 The plotted curve is a useful independent theoretical reference, but the HTML article does not expose a numerical table of the curve values. Any digitization must therefore be stored as digitized/approximate data with an explicit digitization uncertainty and must not be represented as author-supplied tabular data. The figure's logarithmic axes must be calibrated before extraction.
 
 **Audit conclusion:** Figure 1 is sufficient to establish the plotted energy range, channel ordering/trend, and comparison with experimental data. It is not sufficient by itself to claim high-precision numerical S(E) values. Before implementing a curve, prefer author-supplied numerical data or source code if found; otherwise perform documented digitization and retain its uncertainty separately from the theoretical band.
+
+
+## Digitized Figure 1 data (user-supplied raster, 2027-01-01)
+
+A first-pass digitization of Figure 1 from Viviani et al. (2023) has been added at:
+
+`experiments/reference_data/viviani_2023_figure1_digitized.csv`
+
+The source raster supplied in the project conversation was 2048 × 1181 pixels. The two panels were processed separately:
+- `D(d,n)3He`: left panel;
+- `D(d,p)3H`: right panel.
+
+The CSV contains 20-pixel horizontal bins (approximately 68 rows total), with:
+- `E_cm_MeV`: calibrated center-of-mass energy;
+- `S_center_keV_b`: median cyan-curve pixel position in the bin;
+- `S_lower_keV_b` and `S_upper_keV_b`: lower and upper S-factor envelope from the detected cyan pixels;
+- source pixel-bin coordinates and pixel counts for traceability.
+
+Calibration uses the logarithmic major ticks visible in the raster: E_cm = 0.001, 0.01, 0.1, and 1 MeV on each panel; S = 10, 100, and 1000 keV b. The extraction detects the cyan theoretical band, not the experimental red/green/blue/magenta markers.
+
+**Important limitations:** this is raster digitization, not author-supplied numerical output. The extracted upper/lower envelope is the visible cyan-band pixel envelope and includes line thickness, anti-aliasing, raster resolution, and calibration error. It is not a statistically defined confidence interval. The two cutoff calculations are not independently identified as separate numerical series in this CSV; the envelope only records the visible band extent. The digitized values must not be treated as precision reference data or used to claim more accuracy than the figure supports.
+
+The digitized central curve approaches approximately 52 keV b at the low-energy end for both channels, consistent at a visual level with the paper's quoted S(0) estimates (51.0 keV b for d(d,n)3He and 50.8 keV b for d(d,p)3H). This is a sanity check, not a fitted S(0) result.
