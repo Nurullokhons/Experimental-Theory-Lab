@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import sys
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ RATE_SPEC.loader.exec_module(rate_model)
 @pytest.mark.parametrize("channel", ["D(d,p)T", "D(d,n)He3"])
 def test_reactivity_grid_convergence(temperature_K, channel):
     coarse = rate_model.maxwellian_reactivity(
-        temperature_K, channel, energy_grid_keV=__import__("numpy").logspace(-6, 3.5, 1500)
+        temperature_K, channel, energy_grid_keV=np.logspace(-6, 3.5, 1500)
     )
     fine = rate_model.maxwellian_reactivity(
         temperature_K, channel, energy_grid_keV=__import__("numpy").logspace(-6, 3.5, 6000)
